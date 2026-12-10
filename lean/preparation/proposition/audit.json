@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural index type contains zero, and neither the initial tuple nor Polynomial.X requires evaluating the variable at a complex number.",
+      "clause": "polynomial_families",
+      "conclusion": "The tuple records five elements of Polynomial ℤ in the displayed A, B, C, D, E order. The individual coordinate definitions preserve that order.",
+      "definitions": "System (3.12) and Definition 6 on page 5 identify the five coordinates. Integer coefficients follow from the integer initial tuple and the operations in the system.",
+      "dependencies": "Polynomial ℤ and Polynomial.X come from Mathlib. The correspondence uses the defining equations of the frozen tuple and its coordinate projections.",
+      "hypotheses": "Order 11 is built into the chosen recurrence. The common indeterminate is formal and can be called delta, capital delta or X.",
+      "nonvacuity": "The displayed initial tuple supplies actual elements of the five polynomial rings and the successor branch defines them at every index.",
+      "quantifiers": "Each of the five families is indexed by natural numbers, including zero as the initial index.",
+      "scope_and_credit": "This is the order-(11, delta) family of Wituła and Słota. Definition 6 also treats its delta-equals-one specialization separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This zero branch starts the recurrence. The degree question has its separate lower bound at index five.",
+      "clause": "initial_values",
+      "conclusion": "The first coordinate is the polynomial one and each succeeding coordinate is the polynomial zero.",
+      "definitions": "The zero branch is the tuple (1, 0, 0, 0, 0) of constant integer polynomials, in the order A through E.",
+      "dependencies": "The literals use the polynomial ring zero and one. The five tuple projections determine which initial value belongs to each family.",
+      "hypotheses": "The starting tuple is fixed by the five values below (3.12) on page 5 and requires no choice of the formal variable.",
+      "nonvacuity": "The frozen zero branch realizes the five prescribed initial values in the declared coefficient ring.",
+      "quantifiers": "The five initial values are simultaneous assertions at the single natural index zero.",
+      "scope_and_credit": "The initial tuple is due to Wituła and Słota, page 5 immediately below system (3.12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor branch includes the step from zero to one and references only the predecessor tuple, including when a coordinate is zero.",
+      "clause": "successor_recurrence",
+      "conclusion": "The first three rows subtract X times E, the A row has coefficient 2 on X times B, D becomes X times C plus D, and E becomes X times D plus (1 − X) times E.",
+      "definitions": "The five lets project A through E from quasi n. Polynomial.X represents the indeterminate in each row of (3.12).",
+      "dependencies": "All arithmetic is integer-polynomial arithmetic. Wituła and Słota use lowercase delta in (3.12) and capital delta as the argument in the degree question.",
+      "hypotheses": "The initial tuple and the five successor equations specify a single family. The predecessor may be any natural index, beginning with zero.",
+      "nonvacuity": "The right-hand sides are defined on every predecessor tuple of integer polynomials. The zero branch and recursion give a total sequence.",
+      "quantifiers": "Every natural predecessor index n has one successor n + 1, with all five right-hand sides evaluated at the same n.",
+      "scope_and_credit": "This is system (3.12) on page 5 of the published article. It fixes the polynomials in the authors’ page-19 open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 shows zero coordinates at early indices. The convention gives their degrees a value while preserving the question’s index threshold.",
+      "clause": "degree_convention",
+      "conclusion": "Each right-hand side n in a degree comparison is a finite natural degree. Equality with n therefore includes nonvanishing of that coordinate.",
+      "definitions": "Polynomial.degree takes values in WithBot ℕ, sending the zero polynomial to bottom. The mathematical notation for that value is minus infinity.",
+      "dependencies": "The meaning follows from Mathlib Polynomial.degree. The change of argument name follows §6 and the last paragraph of the proof of Lemma 19.",
+      "hypotheses": "The degree variable is the indeterminate, as denoted in the paper by delta in the recurrence and by capital delta in the page-19 question.",
+      "nonvacuity": "The convention applies to all of the polynomials in (3.12). Table 1 provides instances of finite degree for every coordinate at index five.",
+      "quantifiers": "The same ordinary polynomial degree is applied to each coordinate at every index quantified by the target.",
+      "scope_and_credit": "The bottom-degree convention makes the paper’s ordinary degree question explicit for Lean, preserving the question posed by Wituła and Słota.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index five is included. Table 1 contains B₄ and D₄ of degree three, consistent with the separate starting point for the question.",
+      "clause": "index_threshold",
+      "conclusion": "Whenever a natural index satisfies the threshold, the five degree equalities are all required at that index.",
+      "definitions": "The frozen target quantifies over ℕ and uses the same n as polynomial index and proposed degree.",
+      "dependencies": "The threshold comes from the last line of the page-19 Problem. It is represented by natural number order and implication in Lean.",
+      "hypotheses": "The threshold is inclusive and is the only extra hypothesis in the target after the fixed polynomial definitions.",
+      "nonvacuity": "Five witnesses that the index condition is inhabited, and the source table supplies the five polynomials there.",
+      "quantifiers": "The source phrase every n = 5, 6, and so on is a universal quantifier over natural n with 5 ≤ n.",
+      "scope_and_credit": "The wording and the inclusive lower bound belong to the single unnumbered question by Wituła and Słota after Corollary 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Table 1 on page 26 gives five nonzero leading coefficients at each of n = 5, 6, 7 and exhibits earlier degrees below the index.",
+      "clause": "simultaneous_degrees",
+      "conclusion": "The four conjunction signs link five equalities to n, which is equivalent to the printed chain by transitivity of equality.",
+      "definitions": "A, B, C, D and E are the five coordinate polynomials from (3.12). Each displayed degree is an ordinary polynomial degree.",
+      "dependencies": "The fixed proposition depends on the five tuple projections and Mathlib degree. Corollary 10 establishes the maximum-degree identity, and Corollary 20 states conditional coefficient formulas.",
+      "hypotheses": "The recurrence and initial tuple are already fixed. The Problem introduces no additional assumptions on the five coordinates.",
+      "nonvacuity": "The base index is present in the domain, and Table 1 verifies all five equalities at that index from the displayed polynomials.",
+      "quantifiers": "For every natural n at least five, the chain of equalities fixes all five degrees at the same n.",
+      "scope_and_credit": "Wituła and Słota asked the simultaneous question in 2007. The fixed TrureTuring result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 answers it affirmatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ace91ff58a38f4e8ad3f265eb37d2b4fbed6031295b46ec1d89da254ee45c88f",
+  "repository": "lean4human/L4H-20261210-101853-BCFE-WitulaSlotaOrderElevenQuasiFibonacciDegrees",
+  "reviewer_operation": "site-review-HWHQSw0hI0eaYZGgW5rfe_VEvZQ5NIazvj6AeQnMhzc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page-19 Problem is one universal question about the five polynomials determined by system (3.12), its initial tuple and Definition 6 on page 5. Lemma 19 explains the capital-delta argument. The frozen README and Target supply the five coordinate definitions, both index ranges, the ordinary degree convention and all five degree equalities. Corollaries 10 and 20 and Table 1 are supporting material of the stated maximum, conditional identities and finite cases. The six anchored clauses account for the full proof obligation.",
+  "source_digest": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6",
+  "target_id": "proposition"
+}
