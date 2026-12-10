@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101853-BCFE-WitulaSlotaOrderElevenQuasiFibonacciDegrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_n,B_n,C_n,D_n,E_n\\in\\mathbb Z[\\Delta]$ be the five families of order-$(11,\\Delta)$ quasi-Fibonacci polynomials with $A_0(\\Delta)=1$ and $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$. For every integer $n\\ge 0$, use the recurrence\n$$\n\\begin{aligned}\nA_{n+1}(\\Delta) &= A_n(\\Delta)+2\\Delta B_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nB_{n+1}(\\Delta) &= \\Delta A_n(\\Delta)+B_n(\\Delta)+\\Delta C_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nC_{n+1}(\\Delta) &= \\Delta B_n(\\Delta)+C_n(\\Delta)+\\Delta D_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nD_{n+1}(\\Delta) &= \\Delta C_n(\\Delta)+D_n(\\Delta),\\\\\nE_{n+1}(\\Delta) &= \\Delta D_n(\\Delta)+(1-\\Delta)E_n(\\Delta).\n\\end{aligned}\n$$\n\nDoes the equality\n$$\n\\deg A_n(\\Delta)=\\deg B_n(\\Delta)=\\deg C_n(\\Delta)=\\deg D_n(\\Delta)=\\deg E_n(\\Delta)=n\n$$\nhold for every integer $n\\ge 5$?",
+          "title": "Wituła–Słota’s Problem on the Degrees of the Order-11 Quasi-Fibonacci Polynomials",
+          "value": "An affirmative answer shows that each of the five sequences has a nonzero leading coefficient at the highest possible power for every index beyond four."
+        },
+        "zh": {
+          "statement": "设 $A_n,B_n,C_n,D_n,E_n\\in\\mathbb Z[\\Delta]$ 为阶数为 $(11,\\Delta)$ 的五列拟斐波那契多项式。初值为 $A_0(\\Delta)=1$，且 $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$。 对每个整数 $n\\ge 0$，按下式递推。\n$$\n\\begin{aligned}\nA_{n+1}(\\Delta) &= A_n(\\Delta)+2\\Delta B_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nB_{n+1}(\\Delta) &= \\Delta A_n(\\Delta)+B_n(\\Delta)+\\Delta C_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nC_{n+1}(\\Delta) &= \\Delta B_n(\\Delta)+C_n(\\Delta)+\\Delta D_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nD_{n+1}(\\Delta) &= \\Delta C_n(\\Delta)+D_n(\\Delta),\\\\\nE_{n+1}(\\Delta) &= \\Delta D_n(\\Delta)+(1-\\Delta)E_n(\\Delta).\n\\end{aligned}\n$$\n\n对每个整数 $n\\ge 5$，下列等式是否成立？\n$$\n\\deg A_n(\\Delta)=\\deg B_n(\\Delta)=\\deg C_n(\\Delta)=\\deg D_n(\\Delta)=\\deg E_n(\\Delta)=n\n$$",
+          "title": "Wituła–Słota 十一阶拟斐波那契多项式的次数问题",
+          "value": "肯定答案表明，对每个大于 4 的下标，五列多项式在可能达到的最高次幂上的系数都非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman Wituła",
+          "Damian Słota"
+        ],
+        "locator": "§6, p. 19, the unnumbered Problem immediately after Corollary 20.",
+        "path": "README.md",
+        "prior_credit": "Wituła and Słota posed the question in 2007. Their Corollary 10 proves that the maximum of the five degrees equals the index, and Table 1 gives the polynomials at indices five through seven. TrureTuring contributors prove the simultaneous degree equalities at every index at least five in the cited fixed Lean declaration.",
+        "revision": "c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
+        "sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6"
+      },
+      "state": "preparing",
+      "target_digest": "bf3ffabf34b9e5646e97644185a2520a20c259580fc2677e11685cc8bbaffe92"
+    }
+  }
 }
