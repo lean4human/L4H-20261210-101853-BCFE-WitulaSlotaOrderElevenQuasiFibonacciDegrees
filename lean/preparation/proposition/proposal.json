@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_n,B_n,C_n,D_n,E_n\\in\\mathbb Z[\\Delta]$ be the five families of order-$(11,\\Delta)$ quasi-Fibonacci polynomials with $A_0(\\Delta)=1$ and $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$. For every integer $n\\ge 0$, use the recurrence",
+      "id": "polynomial_families",
+      "lean_fragment": "noncomputable def WitulaSlotaOrderEleven.quasi :\n    ℕ → Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $A_0(\\Delta)=1$ and $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$.",
+      "id": "initial_values",
+      "lean_fragment": "    ℕ → Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ\n  | 0 => (1, 0, 0, 0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nA_{n+1}(\\Delta) &= A_n(\\Delta)+2\\Delta B_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nB_{n+1}(\\Delta) &= \\Delta A_n(\\Delta)+B_n(\\Delta)+\\Delta C_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nC_{n+1}(\\Delta) &= \\Delta B_n(\\Delta)+C_n(\\Delta)+\\Delta D_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nD_{n+1}(\\Delta) &= \\Delta C_n(\\Delta)+D_n(\\Delta),\\\\\nE_{n+1}(\\Delta) &= \\Delta D_n(\\Delta)+(1-\\Delta)E_n(\\Delta).\n\\end{aligned}\n$$",
+      "id": "successor_recurrence",
+      "lean_fragment": "  | n + 1 =>\n    let q := WitulaSlotaOrderEleven.quasi n\n    let A := q.1\n    let B := q.2.1\n    let C := q.2.2.1\n    let D := q.2.2.2.1\n    let E := q.2.2.2.2\n    (A + 2 * Polynomial.X * B - Polynomial.X * E,\n      Polynomial.X * A + B + Polynomial.X * C - Polynomial.X * E,\n      Polynomial.X * B + C + Polynomial.X * D - Polynomial.X * E,\n      Polynomial.X * C + D,\n      Polynomial.X * D + (1 - Polynomial.X) * E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take degrees in the indeterminate $\\Delta$, with $\\deg(0)=-\\infty$. The paper initially writes the polynomial argument as $\\delta$ and uses $\\Delta$ in its degree question.",
+      "id": "degree_convention",
+      "lean_fragment": "  (WitulaSlotaOrderEleven.A n).degree = n ∧\n    (WitulaSlotaOrderEleven.B n).degree = n ∧\n    (WitulaSlotaOrderEleven.C n).degree = n ∧\n    (WitulaSlotaOrderEleven.D n).degree = n ∧\n    (WitulaSlotaOrderEleven.E n).degree = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hold for every integer $n\\ge 5$?",
+      "id": "index_threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality\n$$\n\\deg A_n(\\Delta)=\\deg B_n(\\Delta)=\\deg C_n(\\Delta)=\\deg D_n(\\Delta)=\\deg E_n(\\Delta)=n\n$$\nhold for every integer $n\\ge 5$?",
+      "id": "simultaneous_degrees",
+      "lean_fragment": "  (WitulaSlotaOrderEleven.A n).degree = n ∧\n    (WitulaSlotaOrderEleven.B n).degree = n ∧\n    (WitulaSlotaOrderEleven.C n).degree = n ∧\n    (WitulaSlotaOrderEleven.D n).degree = n ∧\n    (WitulaSlotaOrderEleven.E n).degree = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the five simultaneous recurrences over the integer polynomial ring and asserts each of the five degree equalities for every natural index at least five.",
+      "credit": "Roman Wituła and Damian Słota posed the question in their 2007 paper, §6, p. 19. The fixed TrureTuring declaration result proves the affirmative answer.",
+      "motivation": "Corollary 10 gives the maximum degree of the five order-11 quasi-Fibonacci polynomials. The Problem asks whether every coordinate reaches that degree at every index from five onward.",
+      "statement": "Let $A_n,B_n,C_n,D_n,E_n\\in\\mathbb Z[\\Delta]$ be the five families of order-$(11,\\Delta)$ quasi-Fibonacci polynomials with $A_0(\\Delta)=1$ and $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$. For every integer $n\\ge 0$, use the recurrence\n$$\n\\begin{aligned}\nA_{n+1}(\\Delta) &= A_n(\\Delta)+2\\Delta B_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nB_{n+1}(\\Delta) &= \\Delta A_n(\\Delta)+B_n(\\Delta)+\\Delta C_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nC_{n+1}(\\Delta) &= \\Delta B_n(\\Delta)+C_n(\\Delta)+\\Delta D_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nD_{n+1}(\\Delta) &= \\Delta C_n(\\Delta)+D_n(\\Delta),\\\\\nE_{n+1}(\\Delta) &= \\Delta D_n(\\Delta)+(1-\\Delta)E_n(\\Delta).\n\\end{aligned}\n$$\n\nDoes the equality\n$$\n\\deg A_n(\\Delta)=\\deg B_n(\\Delta)=\\deg C_n(\\Delta)=\\deg D_n(\\Delta)=\\deg E_n(\\Delta)=n\n$$\nhold for every integer $n\\ge 5$?",
+      "title": "Wituła–Słota’s Problem on the Degrees of the Order-11 Quasi-Fibonacci Polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题在整数系数多项式环中表达五列同时递推，并断言每个不小于 5 的自然数下标处五个次数都等于该下标。",
+      "credit": "Roman Wituła 与 Damian Słota 在 2007 年论文第 6 节第 19 页提出此问。TrureTuring 的固定声明 result 给出肯定解答。",
+      "motivation": "推论 10 给出五列十一阶拟斐波那契多项式的最大次数。原题追问从下标 5 起，五列的次数是否各自都达到这个上界。",
+      "statement": "设 $A_n,B_n,C_n,D_n,E_n\\in\\mathbb Z[\\Delta]$ 为阶数为 $(11,\\Delta)$ 的五列拟斐波那契多项式。初值为 $A_0(\\Delta)=1$，且 $B_0(\\Delta)=C_0(\\Delta)=D_0(\\Delta)=E_0(\\Delta)=0$。 对每个整数 $n\\ge 0$，按下式递推。\n$$\n\\begin{aligned}\nA_{n+1}(\\Delta) &= A_n(\\Delta)+2\\Delta B_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nB_{n+1}(\\Delta) &= \\Delta A_n(\\Delta)+B_n(\\Delta)+\\Delta C_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nC_{n+1}(\\Delta) &= \\Delta B_n(\\Delta)+C_n(\\Delta)+\\Delta D_n(\\Delta)-\\Delta E_n(\\Delta),\\\\\nD_{n+1}(\\Delta) &= \\Delta C_n(\\Delta)+D_n(\\Delta),\\\\\nE_{n+1}(\\Delta) &= \\Delta D_n(\\Delta)+(1-\\Delta)E_n(\\Delta).\n\\end{aligned}\n$$\n\n对每个整数 $n\\ge 5$，下列等式是否成立？\n$$\n\\deg A_n(\\Delta)=\\deg B_n(\\Delta)=\\deg C_n(\\Delta)=\\deg D_n(\\Delta)=\\deg E_n(\\Delta)=n\n$$",
+      "title": "Wituła–Słota 十一阶拟斐波那契多项式的次数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101853-BCFE-WitulaSlotaOrderElevenQuasiFibonacciDegrees",
+  "review_scope": {
+    "boundary_cases": "The tuple is defined from index zero and the question starts at index five. Table 1 confirms the degree equalities at five and exhibits lower degrees for B and D at four.",
+    "correspondence": {
+      "conclusion": "For each eligible n, the degree of each of the five integer polynomials equals the finite natural number n.",
+      "correspondence": "Rename the formal indeterminate to Polynomial.X, use the five tuple coordinates in order, and interpret the printed chain of equalities as five conjunctions with the same right-hand side.",
+      "definitions": "Section 3, p. 5, gives the five successor equations and initial tuple in (3.12) and Definition 6. The proof of Lemma 19 on pp. 17–18 uses capital delta as an argument of the same polynomial family.",
+      "hypotheses": "The sequence is fixed by its recurrence and initial values. The only restriction on a degree assertion is that its natural index is at least five.",
+      "reviewer": "site-review-HWHQSw0hI0eaYZGgW5rfe_VEvZQ5NIazvj6AeQnMhzc",
+      "scope": "The target asserts the positive proposition asked on page 19 across all natural n at least five. The printed question presents its five equalities simultaneously.",
+      "source_statement": "In §6, p. 19, the unnumbered Problem after Corollary 20 asks whether all five degrees equal the index for every n = 5, 6, and so on."
+    },
+    "dependencies": "The target uses Mathlib polynomial operations and degree together with (3.12). The source uses capital delta as a polynomial argument in §6 after the reciprocal substitution in the proof of Lemma 19.",
+    "domains": "Indices are natural numbers and all five sequences take values in the integer polynomial ring. Ordinary degree takes values in the natural numbers with a bottom element.",
+    "nonvacuity": "The condition 5 ≤ n holds at n = 5. The recursive definitions provide a polynomial in each coordinate at every index, and Table 1 displays their degrees at the threshold.",
+    "preparer": "site-publication-c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
+    "reviewer": "site-review-HWHQSw0hI0eaYZGgW5rfe_VEvZQ5NIazvj6AeQnMhzc",
+    "source_sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6",
+    "target_digest": "bf3ffabf34b9e5646e97644185a2520a20c259580fc2677e11685cc8bbaffe92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman Wituła",
+      "Damian Słota"
+    ],
+    "locator": "§6, p. 19, the unnumbered Problem immediately after Corollary 20.",
+    "path": "README.md",
+    "prior_credit": "Wituła and Słota posed the question in 2007. Their Corollary 10 proves that the maximum of the five degrees equals the index, and Table 1 gives the polynomials at indices five through seven. TrureTuring contributors prove the simultaneous degree equalities at every index at least five in the cited fixed Lean declaration.",
+    "revision": "c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
+    "sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6"
+  },
+  "source_digest": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6",
+  "sources": {
+    "README.md": {
+      "sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The five polynomial sequences defined by system (3.12) on page 5. -/\nnoncomputable def WitulaSlotaOrderEleven.quasi :\n    ℕ → Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ × Polynomial ℤ\n  | 0 => (1, 0, 0, 0, 0)\n  | n + 1 =>\n    let q := WitulaSlotaOrderEleven.quasi n\n    let A := q.1\n    let B := q.2.1\n    let C := q.2.2.1\n    let D := q.2.2.2.1\n    let E := q.2.2.2.2\n    (A + 2 * Polynomial.X * B - Polynomial.X * E,\n      Polynomial.X * A + B + Polynomial.X * C - Polynomial.X * E,\n      Polynomial.X * B + C + Polynomial.X * D - Polynomial.X * E,\n      Polynomial.X * C + D,\n      Polynomial.X * D + (1 - Polynomial.X) * E)\n\nnoncomputable def WitulaSlotaOrderEleven.A (n : ℕ) : Polynomial ℤ :=\n  (WitulaSlotaOrderEleven.quasi n).1\n\nnoncomputable def WitulaSlotaOrderEleven.B (n : ℕ) : Polynomial ℤ :=\n  (WitulaSlotaOrderEleven.quasi n).2.1\n\nnoncomputable def WitulaSlotaOrderEleven.C (n : ℕ) : Polynomial ℤ :=\n  (WitulaSlotaOrderEleven.quasi n).2.2.1\n\nnoncomputable def WitulaSlotaOrderEleven.D (n : ℕ) : Polynomial ℤ :=\n  (WitulaSlotaOrderEleven.quasi n).2.2.2.1\n\nnoncomputable def WitulaSlotaOrderEleven.E (n : ℕ) : Polynomial ℤ :=\n  (WitulaSlotaOrderEleven.quasi n).2.2.2.2\n\n/-- The problem on page 19 asks whether all five degrees equal the index from five onward. -/\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 5 ≤ n →\n  (WitulaSlotaOrderEleven.A n).degree = n ∧\n    (WitulaSlotaOrderEleven.B n).degree = n ∧\n    (WitulaSlotaOrderEleven.C n).degree = n ∧\n    (WitulaSlotaOrderEleven.D n).degree = n ∧\n    (WitulaSlotaOrderEleven.E n).degree = n\n",
+    "state": "preparing",
+    "target_digest": "bf3ffabf34b9e5646e97644185a2520a20c259580fc2677e11685cc8bbaffe92"
+  },
+  "target_id": "proposition"
+}
