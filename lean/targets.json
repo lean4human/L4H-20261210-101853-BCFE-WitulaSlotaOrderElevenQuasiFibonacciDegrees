@@ -24,6 +24,30 @@
           "value": "肯定答案表明，对每个大于 4 的下标，五列多项式在可能达到的最高次幂上的系数都非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The tuple is defined from index zero and the question starts at index five. Table 1 confirms the degree equalities at five and exhibits lower degrees for B and D at four.",
+        "correspondence": {
+          "conclusion": "For each eligible n, the degree of each of the five integer polynomials equals the finite natural number n.",
+          "correspondence": "Rename the formal indeterminate to Polynomial.X, use the five tuple coordinates in order, and interpret the printed chain of equalities as five conjunctions with the same right-hand side.",
+          "definitions": "Section 3, p. 5, gives the five successor equations and initial tuple in (3.12) and Definition 6. The proof of Lemma 19 on pp. 17–18 uses capital delta as an argument of the same polynomial family.",
+          "hypotheses": "The sequence is fixed by its recurrence and initial values. The only restriction on a degree assertion is that its natural index is at least five.",
+          "reviewer": "site-review-HWHQSw0hI0eaYZGgW5rfe_VEvZQ5NIazvj6AeQnMhzc",
+          "scope": "The target asserts the positive proposition asked on page 19 across all natural n at least five. The printed question presents its five equalities simultaneously.",
+          "source_statement": "In §6, p. 19, the unnumbered Problem after Corollary 20 asks whether all five degrees equal the index for every n = 5, 6, and so on."
+        },
+        "dependencies": "The target uses Mathlib polynomial operations and degree together with (3.12). The source uses capital delta as a polynomial argument in §6 after the reciprocal substitution in the proof of Lemma 19.",
+        "domains": "Indices are natural numbers and all five sequences take values in the integer polynomial ring. Ordinary degree takes values in the natural numbers with a bottom element.",
+        "evidence": {
+          "audit_sha256": "901bc9ab15da3978b9b4974808cc464c2b73cd5ae268a27837f181006d4354fd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ace91ff58a38f4e8ad3f265eb37d2b4fbed6031295b46ec1d89da254ee45c88f"
+        },
+        "nonvacuity": "The condition 5 ≤ n holds at n = 5. The recursive definitions provide a polynomial in each coordinate at every index, and Table 1 displays their degrees at the threshold.",
+        "preparer": "site-publication-c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
+        "reviewer": "site-review-HWHQSw0hI0eaYZGgW5rfe_VEvZQ5NIazvj6AeQnMhzc",
+        "source_sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6",
+        "target_digest": "bf3ffabf34b9e5646e97644185a2520a20c259580fc2677e11685cc8bbaffe92"
+      },
       "source": {
         "authors": [
           "Roman Wituła",
@@ -35,7 +59,7 @@
         "revision": "c3a3a90cbcbc2cfdadd8e86e4d7cf63c9756ea32",
         "sha256": "cd20c2da05a298bfc22890295da980c648d4463f1cf2e775395b5cec089038a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf3ffabf34b9e5646e97644185a2520a20c259580fc2677e11685cc8bbaffe92"
     }
   }
